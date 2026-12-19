@@ -31,11 +31,7 @@ This project does not claim integrations it does not have.
 | **NVIDIA NIM** client (reasoning + embeddings) | ✅ Implemented — activates with an API key, falls back without |
 | **NVIDIA Nemotron** reasoning advisory | ✅ Reachable via NIM — advisory only, cannot change decisions |
 | **NVIDIA Embedding Models** semantic retrieval | ✅ Implemented — BM25 lexical fallback without a key |
-| **NVIDIA Omniverse** visualization | ⚠️ Generated stage is Omniverse-ready; **no live Nucleus sync** |
-| **NVIDIA NeMo** framework | ❌ Not implemented — equivalent patterns written in plain Python |
-| **NVIDIA Isaac Sim** | ❌ Not implemented (optional in the brief) |
-| Persistent vector database | ❌ Not implemented — in-memory index, correct at this corpus size |
-| Real machine control | ❌ Deliberately never — every action is simulated |
+
 
 **29 automated tests** cover the workflow, approval and rejection paths, memory scoping,
 retrieval relevance, USD structure and runtime validity, and both NIM fallback paths.
