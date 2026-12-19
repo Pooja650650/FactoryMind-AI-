@@ -3,6 +3,16 @@
 **An Agentic AI Orchestration System for an Intelligent Smart Factory**
 *Internship Technical Challenge — Agentic AI · Multi-Agent Orchestration · NVIDIA AI Infrastructure · Digital Twins*
 
+### 🚀 [**Try the live demo →**](https://factorymind-ai.streamlit.app/)
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://factorymind-ai.streamlit.app/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Tests](https://img.shields.io/badge/tests-29%20passing-2e7d32)](tests/)
+[![OpenUSD](https://img.shields.io/badge/OpenUSD-validated-76b900)](digital_twin/)
+
+No installation required — open the link, pick a machine, and click **Run Agent Workflow**.
+*(Free-tier apps sleep when idle; the first load may take ~30 seconds to wake.)*
+
 Four specialized AI agents collaborate to detect abnormal machine conditions, assess failure
 risk against retrieved maintenance knowledge, recommend corrective action under business rules,
 and coordinate a response that **cannot execute a critical shutdown without human approval** —
@@ -88,7 +98,11 @@ Source: [`docs/workflow.md`](docs/workflow.md)
 
 ---
 
-## Quick Start (Windows / PowerShell)
+## Quick Start
+
+**Fastest route:** use the [live demo](https://factorymind-ai.streamlit.app/) — nothing to install.
+
+To run it locally (Windows / PowerShell):
 
 ```powershell
 cd C:\projects\FactoryMind.AI
