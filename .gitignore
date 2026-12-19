@@ -4,7 +4,9 @@ __pycache__/
 .venv/
 venv/
 .env
-.streamlit/
+# .streamlit/config.toml is committed on purpose (pins the theme for the
+# deployed app); only local secrets inside that folder are ignored.
+.streamlit/secrets.toml
 *.log
 .DS_Store
 Thumbs.db

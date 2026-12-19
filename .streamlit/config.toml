@@ -1,0 +1,16 @@
+# Streamlit configuration for FactoryMind AI.
+#
+# The theme is pinned to light because the factory digital-twin cards in
+# dashboard/app.py render custom HTML with light backgrounds. Without this,
+# a visitor whose Streamlit preference is dark would see dark-on-light text
+# in those cards. Pinning keeps the deployed app readable for everyone.
+
+[theme]
+base = "light"
+primaryColor = "#2e7d32"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f7fa"
+textColor = "#1f2933"
+
+[browser]
+gatherUsageStats = false
