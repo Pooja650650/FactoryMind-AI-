@@ -1,0 +1,115 @@
+{
+  "collection": "FactoryMind AI — Maintenance Knowledge Base",
+  "description": "External knowledge sources retrieved by the Predictive Intelligence Agent: OEM manual excerpts, standard operating procedures, and historical incident reports. Content is illustrative prototype data, not real industrial documentation.",
+  "version": "1.0",
+  "documents": [
+    {
+      "doc_id": "MAN-M01-THERM",
+      "type": "manual",
+      "title": "Industrial Motor — Thermal Limits and Overheating Response",
+      "machine_ids": ["M-01"],
+      "tags": ["temperature", "overheating", "motor", "cooling", "thermal"],
+      "source": "OEM Manual, Series-900 Induction Motor, Section 4.2",
+      "text": "Continuous duty operation is rated to 75 C stator temperature. Sustained operation above 85 C accelerates winding insulation degradation; every additional 10 C approximately halves remaining insulation life. Above 100 C an emergency stop is mandated. Primary causes of thermal rise are coolant flow restriction, clogged intake filters, degraded bearing lubrication, and sustained overload beyond rated torque. Recommended response: reduce load, verify coolant circulation and filter condition, and inspect bearing lubrication before resuming duty."
+    },
+    {
+      "doc_id": "MAN-M01-VIB",
+      "type": "manual",
+      "title": "Industrial Motor — Vibration Severity Classification",
+      "machine_ids": ["M-01"],
+      "tags": ["vibration", "bearing", "alignment", "imbalance", "motor"],
+      "source": "OEM Manual, Series-900 Induction Motor, Section 6.1 (ISO 10816 aligned)",
+      "text": "Vibration velocity below 4.5 mm/s RMS is classified as good. The 4.5 to 7.1 mm/s band is acceptable for limited duty but warrants scheduled investigation. Above 7.1 mm/s the machine is in the unsatisfactory band and above 11 mm/s it is unacceptable, requiring immediate shutdown. Elevated vibration combined with rising temperature strongly indicates bearing wear or progressive shaft misalignment rather than simple imbalance. Perform spectral analysis to separate bearing defect frequencies from 1x running speed imbalance."
+    },
+    {
+      "doc_id": "MAN-M02-PRES",
+      "type": "manual",
+      "title": "Cooling Pump — Pressure Envelope and Cavitation Risk",
+      "machine_ids": ["M-02"],
+      "tags": ["pressure", "cavitation", "pump", "coolant", "seal"],
+      "source": "OEM Manual, CP-200 Centrifugal Coolant Pump, Section 3.4",
+      "text": "Normal discharge pressure is 2.0 to 5.0 bar. Pressure above 7.0 bar indicates a downstream blockage, a closed or partially seized discharge valve, or a failed relief valve, and risks mechanical seal rupture. Pressure below 1.5 bar indicates suction-side starvation, a coolant leak, or impeller wear, and creates cavitation that erodes the impeller. Cooling pump underperformance is a leading upstream cause of motor overheating on the same production line."
+    },
+    {
+      "doc_id": "MAN-M03-CONV",
+      "type": "manual",
+      "title": "Conveyor Belt — Drive Roller and Tracking Faults",
+      "machine_ids": ["M-03"],
+      "tags": ["vibration", "conveyor", "belt", "roller", "tracking", "alignment"],
+      "source": "OEM Manual, CV-450 Belt Conveyor, Section 5.3",
+      "text": "Belt vibration above 8 mm/s typically originates from drive roller bearing wear, belt mistracking against the frame, accumulated material build-up on the return roller, or a damaged splice. Mistracking is the most common root cause and is confirmed by uneven edge wear. Unlike rotating machinery, conveyor vibration faults rarely present with significant temperature rise; an isolated vibration spike with normal temperature points to a mechanical tracking or roller fault rather than a thermal one."
+    },
+    {
+      "doc_id": "SOP-SHUTDOWN-01",
+      "type": "sop",
+      "title": "SOP: Controlled Shutdown and Lockout for Critical Machine Alerts",
+      "machine_ids": ["M-01", "M-02", "M-03"],
+      "tags": ["shutdown", "critical", "safety", "lockout", "approval", "procedure"],
+      "source": "Plant Safety Procedure PS-07",
+      "text": "A critical machine alert requires supervisor approval before shutdown is executed. Procedure: (1) obtain approval from the shift supervisor, (2) ramp the machine down rather than cutting power abruptly to avoid thermal shock, (3) apply lockout-tagout to the isolator, (4) allow a minimum fifteen minute cool-down before physical inspection, (5) record the event identifier and approving operator in the maintenance log. Never bypass the approval gate, even when sensor readings appear unambiguous."
+    },
+    {
+      "doc_id": "SOP-THERM-02",
+      "type": "sop",
+      "title": "SOP: Overheating Triage Checklist",
+      "machine_ids": ["M-01", "M-02"],
+      "tags": ["temperature", "overheating", "triage", "cooling", "procedure", "inspection"],
+      "source": "Maintenance Procedure MP-12",
+      "text": "On an overheating alert, inspect in this order because it isolates the cheapest and most common causes first: (1) coolant level and circulation pump discharge pressure, (2) intake filter and ventilation path for blockage, (3) ambient cell temperature against the 35 C ceiling, (4) bearing lubrication condition and grease contamination, (5) motor current draw against nameplate rating to rule out mechanical overload. Do not resume production until the measured temperature returns below 70 C and remains stable for ten minutes."
+    },
+    {
+      "doc_id": "SOP-VIB-03",
+      "type": "sop",
+      "title": "SOP: Vibration Investigation Procedure",
+      "machine_ids": ["M-01", "M-03"],
+      "tags": ["vibration", "bearing", "inspection", "procedure", "alignment"],
+      "source": "Maintenance Procedure MP-18",
+      "text": "On a vibration alert, capture a spectral measurement at the drive-end and non-drive-end bearing housings before stopping the machine, because the signature is lost once the machine is at rest. Compare against the stored baseline. Bearing defect frequencies confirm wear; a dominant 1x running speed peak indicates imbalance; a 2x peak indicates misalignment. Check foundation bolt torque and coupling condition. Replace bearings if the defect amplitude exceeds three times the baseline."
+    },
+    {
+      "doc_id": "INC-2024-0312",
+      "type": "incident",
+      "title": "Incident Report: M-01 Motor Winding Failure After Repeated Overheating",
+      "machine_ids": ["M-01"],
+      "tags": ["temperature", "overheating", "motor", "failure", "history", "cooling", "repeat"],
+      "source": "Incident Log 2024-0312",
+      "text": "Machine M-01 recorded three overheating alerts above 90 C over eleven days. Each alert was individually cleared by reducing load, and no root-cause inspection was performed. On the fourth event the stator winding failed, causing fourteen hours of unplanned downtime. Post-mortem identified a partially blocked coolant line that was present throughout the period. Lesson learned: repeated overheating alerts on the same machine must escalate to a full cooling-system inspection rather than being cleared individually, even when each event looks recoverable."
+    },
+    {
+      "doc_id": "INC-2024-0518",
+      "type": "incident",
+      "title": "Incident Report: M-01 Bearing Seizure Preceded by Combined Heat and Vibration",
+      "machine_ids": ["M-01"],
+      "tags": ["vibration", "temperature", "bearing", "failure", "history", "combined"],
+      "source": "Incident Log 2024-0518",
+      "text": "Machine M-01 showed temperature at 88 C together with vibration at 7.4 mm/s. The combination was treated as two separate minor warnings rather than one compound fault. The drive-end bearing seized six hours later. Analysis concluded that simultaneous thermal and vibration elevation is a distinct compound failure signature with far shorter lead time than either symptom alone, and should be escalated to immediate inspection regardless of whether each individual reading has crossed its own critical threshold."
+    },
+    {
+      "doc_id": "INC-2024-0729",
+      "type": "incident",
+      "title": "Incident Report: M-02 Pump Seal Rupture From Downstream Blockage",
+      "machine_ids": ["M-02"],
+      "tags": ["pressure", "pump", "seal", "failure", "history", "blockage", "coolant"],
+      "source": "Incident Log 2024-0729",
+      "text": "Cooling pump M-02 discharge pressure rose to 8.3 bar over two shifts due to a partially closed downstream isolation valve left after maintenance. The mechanical seal ruptured, releasing coolant and triggering a secondary overheating alert on motor M-01 within forty minutes. Lesson learned: a pressure excursion on M-02 should automatically raise the monitoring priority of downstream machines on the same coolant loop, because pump faults propagate to thermal faults on dependent equipment."
+    },
+    {
+      "doc_id": "INC-2025-0204",
+      "type": "incident",
+      "title": "Incident Report: M-03 Conveyor Mistracking Misdiagnosed as Bearing Fault",
+      "machine_ids": ["M-03"],
+      "tags": ["vibration", "conveyor", "tracking", "history", "misdiagnosis", "roller"],
+      "source": "Incident Log 2025-0204",
+      "text": "Conveyor M-03 reported vibration at 9.1 mm/s with normal temperature. The fault was initially diagnosed as drive roller bearing wear and a bearing was replaced, but the vibration persisted. Root cause was belt mistracking caused by a misaligned idler roller, which was corrected in twenty minutes. Lesson learned: for conveyors, verify belt tracking and idler alignment before committing to bearing replacement, particularly when temperature is normal."
+    },
+    {
+      "doc_id": "KB-PRED-WINDOW",
+      "type": "manual",
+      "title": "Predictive Maintenance — Risk Escalation and Repeat-Fault Policy",
+      "machine_ids": ["M-01", "M-02", "M-03"],
+      "tags": ["predictive", "maintenance", "risk", "policy", "repeat", "history", "escalation"],
+      "source": "Reliability Engineering Policy RE-04",
+      "text": "Any machine recording two or more anomalies of the same class within a rolling seven day window must be escalated to planned maintenance regardless of the severity of the individual events, because repeat faults indicate an unresolved root cause rather than transient variation. Risk scoring should weight recent anomaly history alongside current sensor readings. A machine with prior anomalies carries materially higher residual failure probability than a machine presenting the same readings for the first time."
+    }
+  ]
+}

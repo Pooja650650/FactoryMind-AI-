@@ -1,0 +1,165 @@
+#usda 1.0
+(
+    defaultPrim = "Factory"
+    metersPerUnit = 1
+    upAxis = "Y"
+    doc = "FactoryMind AI digital twin - generated 2026-12-19T04:34:18.380489+00:00"
+)
+
+def Xform "Factory" (
+    kind = "assembly"
+)
+{
+    custom string factorymind:generatedAt = "2026-12-19T04:34:18.380489+00:00"
+    custom int factorymind:criticalMachineCount = 1
+    custom int factorymind:warningMachineCount = 1
+    custom int factorymind:machineCount = 3
+    custom string factorymind:source = "FactoryMind AI multi-agent orchestration system"
+
+    def Scope "Environment"
+    {
+        def Mesh "FactoryFloor"
+        {
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            point3f[] points = [(-8, 0, -5), (8, 0, -5), (8, 0, 5), (-8, 0, 5)]
+            color3f[] primvars:displayColor = [(0.82, 0.82, 0.85)]
+        }
+
+        def DistantLight "KeyLight"
+        {
+            float inputs:intensity = 2500
+            double3 xformOp:rotateXYZ = (-45, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+
+    def Xform "ProductionLine_A" (
+        kind = "group"
+    )
+    {
+        def Xform "M_01" (
+            kind = "component"
+        )
+        {
+            custom string factorymind:machineId = "M-01"
+            custom string factorymind:machineName = "Industrial Motor"
+            custom string factorymind:severity = "CRITICAL"
+            custom string factorymind:failureRisk = "HIGH"
+            custom int factorymind:riskScore = 75
+            custom float factorymind:temperatureC = 102.10
+            custom float factorymind:vibrationMmS = 6.02
+            custom float factorymind:pressureBar = 4.89
+            custom string factorymind:recommendedAction = "STOP_MACHINE_AND_INSPECT"
+            custom string factorymind:workflowStatus = "AWAITING_HUMAN_APPROVAL"
+            custom string factorymind:approvalStatus = "PENDING"
+            custom string factorymind:lastEventId = "EVT-0010"
+            custom string factorymind:updatedAt = "2026-12-19T04:32:58.114719+00:00"
+            custom bool factorymind:alertActive = 1
+
+            double3 xformOp:translate = (-4.0000, 0.0000, 0.0000)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cube "Body"
+            {
+                double size = 1
+                color3f[] primvars:displayColor = [(0.8500, 0.1000, 0.1000)]
+                float3 xformOp:scale = (1.6000, 1.6000, 1.6000)
+                double3 xformOp:translate = (0, 0.8000, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Sphere "AlertBeacon"
+            {
+                double radius = 0.35
+                color3f[] primvars:displayColor = [(0.8500, 0.1000, 0.1000)]
+                double3 xformOp:translate = (0, 2.5000, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+                custom string factorymind:alertLevel = "CRITICAL"
+                custom string factorymind:alertAction = "STOP_MACHINE_AND_INSPECT"
+            }
+        }
+
+        def Xform "M_02" (
+            kind = "component"
+        )
+        {
+            custom string factorymind:machineId = "M-02"
+            custom string factorymind:machineName = "Cooling Pump"
+            custom string factorymind:severity = "NORMAL"
+            custom string factorymind:failureRisk = "LOW"
+            custom int factorymind:riskScore = 0
+            custom float factorymind:temperatureC = 57.60
+            custom float factorymind:vibrationMmS = 2.78
+            custom float factorymind:pressureBar = 3.76
+            custom string factorymind:recommendedAction = "MONITOR"
+            custom string factorymind:workflowStatus = "MONITORING"
+            custom string factorymind:approvalStatus = "NOT_REQUIRED"
+            custom string factorymind:lastEventId = "EVT-0002"
+            custom string factorymind:updatedAt = "2026-12-18T15:50:18.145756+00:00"
+            custom bool factorymind:alertActive = 0
+
+            double3 xformOp:translate = (0.0000, 0.0000, 0.0000)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cube "Body"
+            {
+                double size = 1
+                color3f[] primvars:displayColor = [(0.1000, 0.7000, 0.2500)]
+                float3 xformOp:scale = (1.3000, 1.1000, 1.3000)
+                double3 xformOp:translate = (0, 0.5500, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+    }
+
+    def Xform "ProductionLine_B" (
+        kind = "group"
+    )
+    {
+        def Xform "M_03" (
+            kind = "component"
+        )
+        {
+            custom string factorymind:machineId = "M-03"
+            custom string factorymind:machineName = "Conveyor Belt"
+            custom string factorymind:severity = "WARNING"
+            custom string factorymind:failureRisk = "MEDIUM"
+            custom int factorymind:riskScore = 25
+            custom float factorymind:temperatureC = 67.90
+            custom float factorymind:vibrationMmS = 5.59
+            custom float factorymind:pressureBar = 7.56
+            custom string factorymind:recommendedAction = "SCHEDULE_MAINTENANCE"
+            custom string factorymind:workflowStatus = "ACTION_RECOMMENDED"
+            custom string factorymind:approvalStatus = "NOT_REQUIRED"
+            custom string factorymind:lastEventId = "EVT-0007"
+            custom string factorymind:updatedAt = "2026-12-18T18:24:31.340118+00:00"
+            custom bool factorymind:alertActive = 1
+
+            double3 xformOp:translate = (4.0000, 0.0000, 0.0000)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cube "Body"
+            {
+                double size = 1
+                color3f[] primvars:displayColor = [(0.9500, 0.6000, 0.0500)]
+                float3 xformOp:scale = (2.4000, 0.5000, 1.0000)
+                double3 xformOp:translate = (0, 0.2500, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Sphere "AlertBeacon"
+            {
+                double radius = 0.35
+                color3f[] primvars:displayColor = [(0.9500, 0.6000, 0.0500)]
+                double3 xformOp:translate = (0, 1.4000, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+                custom string factorymind:alertLevel = "WARNING"
+                custom string factorymind:alertAction = "SCHEDULE_MAINTENANCE"
+            }
+        }
+
+    }
+
+}

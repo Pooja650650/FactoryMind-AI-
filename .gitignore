@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+.streamlit/
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+package-lock.json
+package.json
+docs/diagrams/.tmp/
+.tmpdiag/
+
+data/event_history.json
+# Note: digital_twin/factory_scene.usda is intentionally NOT ignored --
+# a generated sample scene is committed as evidence of the OpenUSD export.
